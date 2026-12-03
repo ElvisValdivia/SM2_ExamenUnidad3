@@ -1,0 +1,52 @@
+# Examen Práctico U3 - Tipo 1: Pipeline de calidad en cada cambio.
+# Se ejecuta en los servidores de GitHub (ubuntu-latest), no en la PC del alumno.
+name: Quality Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-check:
+    name: quality-check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Flutter 3.47.3 (misma versión que el proyecto)
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.3
+          channel: stable
+
+      - name: Mostrar versiones de Flutter y Dart
+        run: flutter --version
+
+      - name: Descargar dependencias
+        run: flutter pub get
+
+      - name: Verificar formato del código
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Análisis estático (infos y warnings como error)
+        run: flutter analyze --fatal-infos --fatal-warnings
+
+      - name: Ejecutar pruebas unitarias
+        run: |
+          mkdir -p reports
+          flutter test --reporter expanded --file-reporter json:reports/test-results.json
+
+      - name: Publicar reporte de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pruebas-${{ github.run_number }}
+          path: reports/
+          retention-days: 7
