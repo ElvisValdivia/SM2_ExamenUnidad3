@@ -11,10 +11,16 @@ on:
 permissions:
   contents: read
 
+# Un push nuevo a la misma rama cancela la ejecución anterior.
+concurrency:
+  group: quality-check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   quality-check:
     name: quality-check
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Descargar el código
@@ -25,6 +31,7 @@ jobs:
         with:
           flutter-version: 3.47.3
           channel: stable
+          cache: true # guarda el SDK de Flutter y el pub-cache entre ejecuciones
 
       - name: Mostrar versiones de Flutter y Dart
         run: flutter --version
