@@ -1,5 +1,7 @@
 # SM2_ExamenUnidad3 · Pondera
 
+[![Quality Check](https://github.com/ElvisValdivia/SM2_ExamenUnidad3/actions/workflows/quality-check.yml/badge.svg?branch=main)](https://github.com/ElvisValdivia/SM2_ExamenUnidad3/actions/workflows/quality-check.yml)
+
 Examen práctico de la Unidad III, curso **SI-988 Soluciones Móviles II**, Universidad Privada de Tacna.
 
 | Dato | Valor |
