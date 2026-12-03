@@ -36,6 +36,6 @@ class CalculadoraPromedio {
 
   /// Nota aprobatoria mínima: 10.5
   static bool esAprobado(double promedio) {
-    return promedio >= 10.5;
+    return promedio >= 12.0;
   }
 }
